@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kunsh — Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, architect's monograph, now about an AI visualisation workflow
+   IDEA: each project opens like a drawing sheet: ruled title block, sheet numbers, plan → model → photo
+   PICTURE: a full-bleed photoreal exterior, then a large drag slider that turns the 3D model into the AI photograph
+   COLOUR and TYPE: white paper, ink, oxblood accent; Archivo + Inter
+   LAYOUT: hero, work cards, one long sheet per project (slider, film, live model, drawings) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--paper:light-dark(#f1eee9,#1b1b1e);--ink:light-dark(#16161a,#ece8e2);--mute:light-dark(#5c5d63,#a4a3a8);--line:light-dark(#d9d5cf,#34343a);--ox:light-dark(#7a1f1c,#e07a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}img,video{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.seg button:focus-visible,.chip:focus-visible{outline:3px solid var(--ox);outline-offset:2px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);flex-wrap:wrap}
+.seg button{font:600 14px Inter;min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.galbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.galbar h3{font-size:26px}
+.note{color:var(--mute);font-size:15px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font:800 20px Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none;flex:none}
+.brand span{color:var(--ox)}
+.nav{display:flex;gap:2px;overflow-x:auto}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--paper)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Kunsh<span>.</span></a>
+  <nav class="nav"><a href="#work">Work</a><a href="#residence">Residence</a><a href="#hotel">Carry Inn</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(88vh,840px);display:grid;align-items:end;color:#fff;background:#222 url('assets/ar_photo_01.jpg') center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78))}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(24px,5vw,56px)}
+.intro{max-width:700px;margin-bottom:28px}
+.intro h1{font-size:clamp(38px,6vw,56px);font-weight:800;letter-spacing:-.02em}
+.intro p{font-size:17px;margin:14px 0 0;color:rgba(255,255,255,.9);max-width:60ch}
+.tblock{display:grid;grid-template-columns:minmax(0,1fr) auto auto;border:1.5px solid rgba(255,255,255,.9);background:rgba(10,10,12,.38);backdrop-filter:blur(4px);max-width:820px}
+.tblock>div{padding:12px 16px;border-right:1.5px solid rgba(255,255,255,.9)}
+.tblock>div:last-child{border-right:0}
+.tblock b{display:block;font:700 18px Archivo,sans-serif}
+.tblock small{font-size:13px;color:rgba(255,255,255,.82)}
+@media(max-width:600px){.tblock{grid-template-columns:minmax(0,1fr)}.tblock>div{border-right:0;border-bottom:1.5px solid rgba(255,255,255,.9)}.tblock>div:last-child{border-bottom:0}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <h1>From 2D plans to walkable 3D models and photoreal film, with AI.</h1>
+      <p>I'm Kunsh. I take a building's drawings and turn them into a real-scale 3D model, then use AI image and video models to make it look photographed and filmed, while keeping every wall, room and piece of furniture where the design put it.</p>
+    </div>
+    <div class="tblock">
+      <div><small>Featured · this image</small><b>Residence at Arasia Colony, Indore</b></div>
+      <div><small>Made from</small><b>3D model + AI</b></div>
+      <div><small>Projects</small><b>2 shown</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--paper)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sectionhead h2{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+.sectionhead p{margin:0;color:var(--mute);max-width:520px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/9;background:#333 center/cover}
+.card .body{padding:18px 20px 22px}
+.card .no{font:700 13px Archivo,sans-serif;color:var(--ox)}
+.card h3{font-size:24px;margin:6px 0 8px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card ul{margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.card li{font-size:13px;border:1px solid var(--line);padding:3px 8px}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <div class="sectionhead"><h2>Selected work</h2><p>Two buildings, each taken from plan sheets to an explorable model, rendered stills and a film.</p></div>
+  <div class="cards">
+    <a class="card" href="#residence"><div class="img" style="background-image:url('assets/ar_photo_10.jpg')"></div><div class="body"><div class="no">02 · Residential</div><h3>Residence at Arasia Colony</h3><p>Three-storey family home in Indore with a 26′ double-height living room. 14 rooms turned into photoreal stills and a 63-second AI film.</p><ul><li>Walkable 3D model</li><li>AI photoreal stills</li><li>AI video</li></ul></div></a>
+    <a class="card" href="#hotel"><div class="img" style="background-image:url('assets/photo_restaurant.jpg')"></div><div class="body"><div class="no">01 · Hospitality</div><h3>Carry Inn Hotel</h3><p>Six-level boutique hotel on a 50′ × 69′ plot: 39 guest rooms, a conference hall and a rooftop restaurant.</p><ul><li>Walkable 3D model</li><li>SketchUp</li><li>Photoreal renders &amp; film</li></ul></div></a>
+  </div>
+</div></section>
+
+<style>
+.proj{border-top:1px solid var(--line)}
+.ph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.ph{grid-template-columns:minmax(0,1fr);gap:20px}}
+.ph h2{font-size:clamp(34px,4.5vw,48px);font-weight:800;letter-spacing:-.02em}
+.kick{font:700 14px Archivo,sans-serif;color:var(--ox);margin-bottom:10px}
+.ph p{margin:14px 0 0;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:14px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font:700 20px Archivo,sans-serif;white-space:nowrap}
+</style>
+<section class="band proj" id="residence"><div class="wrap">
+  <div class="ph">
+    <div>
+      <div class="kick">Project 02 · Residential · 3D model, AI photoreal and AI film</div>
+      <h2>Residence at Arasia Colony, Indore</h2>
+      <p>A three-storey family home with a sand-stone and teak front, a 26′ double-height living and dining space under a glass chandelier, four bedroom suites, a drawing room, a multipurpose hall and a guest room.</p>
+      <p>I built a walkable model from the three furniture-layout sheets, rendered every room from it, then used AI to turn 14 of those views into photographs and animate them into a walkthrough film. Materials follow the client's brief, and where the AI drifted from the design (a wooden passage floor, the wrong staircase, the wrong games table) I corrected it and regenerated.</p>
+    </div>
+    <div class="facts">
+      <div><small>Levels</small><b>G + 2 + roof</b></div>
+      <div><small>Floor height</small><b>13′</b></div>
+      <div><small>Living &amp; dining</small><b>26′ double height</b></div>
+      <div><small>Model renders</small><b>24 views</b></div>
+      <div><small>AI photoreal stills</small><b>14 rooms</b></div>
+      <div><small>AI film</small><b>63 s, 14 shots</b></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--paper);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ba .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 18px Inter}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:12px;padding:4px 10px;font:600 13px Inter;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba .tl{left:12px}.ba .tr{right:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scroll-snap-type:x proximity}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;min-height:40px;font:500 14px Inter;cursor:pointer;white-space:nowrap;scroll-snap-align:start}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bacap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+.bacap p{margin:0;color:var(--mute);font-size:15px;max-width:72ch}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="galbar"><h3>3D model → AI photograph</h3><span class="note">Drag the line, or use the arrow keys</span></div>
+  <div class="ba" id="ba">
+    <img id="baM" alt="" src="assets/ar_model_01.jpg">
+    <img id="baP" class="after" alt="" src="assets/ar_photo_01.jpg">
+    <span class="tag tl">3D model render</span><span class="tag tr">AI photoreal</span>
+    <div class="handle"></div>
+    <input type="range" id="baR" min="0" max="100" value="50" aria-label="Reveal the AI photograph">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Choose a room"></div>
+  <div class="bacap"><p id="baCap"></p><button class="btn" id="baZoom">View photo full size</button></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:24px;margin:0}
+.panel p{margin:6px 0 14px;color:var(--mute)}
+video,.walk{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
+.walkbox{position:relative;background:var(--paper);aspect-ratio:16/9}
+.walkcover{position:absolute;inset:0;display:grid;place-items:center;background:#000 center/cover;cursor:pointer;border:0;width:100%}
+.walkcover span{background:var(--ox);color:#fff;font:600 16px Inter;padding:14px 20px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
+    <div class="phead"><h3>Walkthrough film</h3>
+    <div class="seg" role="group" aria-label="Residence film"><button data-film="ar" data-k="p" aria-pressed="true">AI photoreal</button><button data-film="ar" data-k="m" aria-pressed="false">3D model</button></div></div>
+    <p id="arcap"></p>
+    <video id="arfilm" controls preload="metadata" playsinline></video>
+  </div>
+  <div class="panel">
+    <h3>Walk it yourself</h3>
+    <p>The live model: W A S D to move, drag to look. Take the stairs or the lift, or orbit the house and cut away floors.</p>
+    <div class="walkbox"><button class="walkcover" data-walk="walk_arasia.html" data-title="Interactive 3D model of the residence" style="background-image:url('assets/ar_model_02.jpg')"><span>Load the 3D model</span></button></div>
+    <p style="margin-top:12px"><a class="btn" href="walk_arasia.html" target="_blank" rel="noopener">Open full screen ↗</a></p>
+  </div>
+</div></section>
+
+<style>
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(100%,560px);margin:0;scroll-snap-align:start}
+.strip.big figure{flex-basis:min(100%,980px)}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--paper);cursor:zoom-in}
+.strip figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;font-size:15px;color:var(--mute)}
+.strip figcaption b{color:var(--ink);font-weight:600}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.sheets{grid-template-columns:minmax(0,1fr)}}
+.sheets figure{margin:0;border:1px solid var(--line);background:#fff}
+.sheets img{width:100%;aspect-ratio:1287/1820;object-fit:cover;display:block;cursor:zoom-in}
+.sheets figcaption{padding:10px 12px;font-size:14px;color:#3a3a40;border-top:1px solid #e3dfd8;display:flex;justify-content:space-between}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="galbar"><h3>More views from the model</h3><div class="ctl"><button class="btn" data-step="-1" data-strip="arMore" aria-label="Previous view">←</button><button class="btn" data-step="1" data-strip="arMore" aria-label="Next view">→</button></div></div>
+  <div class="strip" id="arMore" tabindex="0" aria-label="Residence model renders"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="galbar"><h3>Drawings</h3><span class="note">The furniture-layout sheets the model was built from</span></div>
+  <div class="sheets">
+    <figure><img src="assets/ar_plan_vv11.jpg" alt="Residence plan sheet VV11" loading="lazy" data-zoom><figcaption><span>Ground floor</span><span>VV11</span></figcaption></figure>
+    <figure><img src="assets/ar_plan_vv22.jpg" alt="Residence plan sheet VV22" loading="lazy" data-zoom><figcaption><span>First floor</span><span>VV22</span></figcaption></figure>
+    <figure><img src="assets/ar_plan_vv33.jpg" alt="Residence plan sheet VV33" loading="lazy" data-zoom><figcaption><span>Second floor</span><span>VV33</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band proj" id="hotel"><div class="wrap">
+  <div class="ph">
+    <div>
+      <div class="kick">Project 01 · Hospitality · SC No. 74-C · 3D model, SketchUp, photoreal renders and film</div>
+      <h2>Carry Inn Hotel</h2>
+      <p>A compact urban hotel stacked over open parking. The ground floor holds reception, a 17′ × 25′6″ conference hall, an office and public toilets. Four identical guest floors run eight rooms off a 4′ central corridor, plus a corner room beside the lift. The roof becomes a 38′ × 33′4″ open-air restaurant with its own kitchen.</p>
+      <p>From three 2D plan sheets I built a walkable 3D model, an editable SketchUp file, rendered stills and a film, then photoreal AI renders.</p>
+    </div>
+    <div class="facts">
+      <div><small>Plot</small><b>50′ × 69′</b></div>
+      <div><small>Levels</small><b>G + 4 + roof</b></div>
+      <div><small>Guest rooms</small><b>39</b></div>
+      <div><small>Typical room</small><b>13′8″ × 11′0″</b></div>
+      <div><small>Conference hall</small><b>17′ × 25′6″</b></div>
+      <div><small>Rooftop restaurant</small><b>38′ × 33′4″</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="galbar">
+    <h3>Renders</h3>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Render set"><button id="setPhoto" aria-pressed="true">Photoreal</button><button id="setModel" aria-pressed="false">3D model</button></div>
+      <button class="btn" data-step="-1" data-strip="hStrip" aria-label="Previous image">←</button><button class="btn" data-step="1" data-strip="hStrip" aria-label="Next image">→</button>
+    </div>
+  </div>
+  <div class="strip big" id="hStrip" tabindex="0" aria-label="Carry Inn Hotel render gallery"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
+    <div class="phead"><h3>Walkthrough film</h3>
+    <div class="seg" role="group" aria-label="Hotel film"><button data-film="h" data-k="p" aria-pressed="true">Photoreal</button><button data-film="h" data-k="m" aria-pressed="false">3D model</button></div></div>
+    <p id="hcap"></p>
+    <video id="hfilm" controls preload="metadata" playsinline></video>
+  </div>
+  <div class="panel">
+    <h3>Walk it yourself</h3>
+    <p>The live model: W A S D to move and drag to look. Take the stairs or the lift between floors.</p>
+    <div class="walkbox"><button class="walkcover" data-walk="walk.html" data-title="Interactive 3D model of Carry Inn Hotel" style="background-image:url('assets/model_corridor.jpg')"><span>Load the 3D model</span></button></div>
+    <p style="margin-top:12px"><a class="btn" href="walk.html" target="_blank" rel="noopener">Open full screen ↗</a></p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="galbar"><h3>Drawings</h3><span class="note">Original plan sheets the model was built from</span></div>
+  <div class="sheets">
+    <figure><img src="assets/plan_a.jpg" alt="Ground floor plan: parking, reception, conference hall, office, toilets" loading="lazy" data-zoom><figcaption><span>Ground floor</span><span>Sheet 02</span></figcaption></figure>
+    <figure><img src="assets/plan_b.jpg" alt="First to fourth floor plan: eight guest rooms around a central corridor" loading="lazy" data-zoom><figcaption><span>Floors 1–4</span><span>Sheet 03</span></figcaption></figure>
+    <figure><img src="assets/plan_c.jpg" alt="Terrace floor plan: kitchen, guest room, toilets and rooftop restaurant" loading="lazy" data-zoom><figcaption><span>Terrace</span><span>Sheet 04</span></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.foot{border-top:2px solid var(--ink);background:var(--paper)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot h2{font-size:clamp(32px,4vw,44px);font-weight:800}
+.foot p{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.cont{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px!important}.cont a{color:var(--ink);font:700 clamp(18px,2.4vw,24px) Archivo,sans-serif;text-decoration:none;border-bottom:2px solid var(--ox);white-space:nowrap}.cont a:hover{color:var(--ox)}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+  <div><h2>Have plans that need to be seen?</h2><p>Send me the drawings and a few reference photos, and I'll come back with a model you can walk through, photoreal stills and a film.</p><p class="cont"><a href="mailto:kbharadia@ucdavis.edu">kbharadia@ucdavis.edu</a><a href="tel:+15303419463">+1 (530) 341-9463</a></p></div>
+  <div style="color:var(--mute);font-size:14px">© Kunsh Bharadia</div>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:transparent}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:88vh;display:block}
+dialog .x{position:fixed;top:12px;right:12px;background:#fff;color:#111;border:0;min-width:44px;min-height:44px;font:600 18px Inter;cursor:pointer}
+</style>
+<dialog id="lb"><button class="x" id="lbx" aria-label="Close">✕</button><img id="lbimg" alt=""></dialog>
+
+<script>
+{
+const ROOMS=[["Exterior","Sand-stone and teak front at blue hour"],["Living, double height","26′ volume under the glass-panel chandelier"],["Living, TV wall","Green-grey marble wall with linear fireplace"],["Dining","Marble table on walnut bases"],["Kitchen","White marble waterfall island"],["Drawing room","Autumn-leaf feature wall, burgundy velvet"],["Dadi's room","Panelled cream walls, cream marble floor"],["VB bedroom","Grey-blue and rust marble headboard wall"],["AB bedroom","Slatted wall with marble-look panels"],["KB bathroom","Black marble, gold fittings, pebble strip"],["Multipurpose hall","4-in-1 games table, marble floor"],["Guest room","Sage arch wall, rattan pendant"]];
+const IDX=["01","02","03","04","05","06","08","09","12","11","13","14"];
+const ba=document.getElementById('ba'),baR=document.getElementById('baR'),baM=document.getElementById('baM'),baP=document.getElementById('baP'),baCap=document.getElementById('baCap'),chips=document.getElementById('chips');
+let cur=0;
+chips.innerHTML=ROOMS.map((r,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${r[0]}</button>`).join('');
+function room(i){cur=i;const n=IDX[i],[t,s]=ROOMS[i];baM.src=`assets/ar_model_${n}.jpg`;baP.src=`assets/ar_photo_${n}.jpg`;baM.alt=`${t}: 3D model render`;baP.alt=`${t}: AI photoreal still`;baCap.textContent=`${t}. ${s}.`;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));}
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)room(+c.dataset.i);});
+const setX=v=>ba.style.setProperty('--x',v+'%');
+baR.addEventListener('input',()=>setX(baR.value));setX(50);room(0);
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+function zoom(src,alt){lbimg.src=src;lbimg.alt=alt||'';try{lb.showModal();}catch(_){}}
+document.getElementById('baZoom').onclick=()=>zoom(baP.src,baP.alt);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-zoom]');if(t)zoom(t.src,t.alt);});
+document.getElementById('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+
+const MORE=[["02_exterior_aerial","Exterior","Aerial view"],["04_living_lounge","Living","Lounge corner"],["07_open_bar","Open bar","Ground floor"],["10_lobby","Lobby","Entrance"],["12_back_garden","Back garden","Rear lawn"],["17_lounge","Lounge","Upper floor"],["18_corridor_over_void","Corridor","Bridge over the double-height void"],["19_puja_room","Puja room","Prayer room"],["21_multipurpose_bar","Multipurpose bar","Hall bar counter"],["23_terrace","Terrace","Roof level"]];
+document.getElementById('arMore').innerHTML=MORE.map(([k,t,s])=>`<figure><img src="assets/ar_more_${k}.jpg" alt="${t}: ${s}" loading="lazy" data-zoom><figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('');
+
+const SHOTS=[["exterior","Exterior","Golden-hour aerial"],["entrance","Entrance","Reception storefront & parking"],["reception","Reception","Lobby & waiting"],["guest_room","Guest room","Typical room, floors 1–4"],["corridor","Corridor","4′ guest corridor"],["restaurant","Rooftop restaurant","Terrace level"]];
+const hs=document.getElementById('hStrip');let set='photo';
+const renderH=()=>{hs.innerHTML=SHOTS.map(([k,t,s])=>`<figure><img src="assets/${set}_${k}.jpg" alt="${t}: ${s}" loading="lazy" data-zoom><figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('');};
+renderH();
+const bM=document.getElementById('setModel'),bP=document.getElementById('setPhoto');
+const pick=v=>{set=v;bM.setAttribute('aria-pressed',v==='model');bP.setAttribute('aria-pressed',v==='photo');renderH();};
+bM.onclick=()=>pick('model');bP.onclick=()=>pick('photo');
+
+const step=(id,d)=>{const s=document.getElementById(id),f=s.querySelector('figure');s.scrollBy({left:d*(f?f.offsetWidth+16:600),behavior:'smooth'});};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(b.dataset.strip,+b.dataset.step));
+document.querySelectorAll('.strip').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(s.id,1);}if(e.key==='ArrowLeft'){e.preventDefault();step(s.id,-1);}}));
+
+const FILMS={ar:{p:['assets/ar_photoreal.mp4','assets/ar_photo_01.jpg','63 seconds, AI photoreal: the front at dusk, living, dining, kitchen, drawing room, stairs, four bedrooms, the KB bath, the multipurpose hall and the guest room. Each shot animated from an approved still with Seedance 2.5.'],m:['assets/ar_walkthrough.mp4','assets/ar_model_01.jpg','87 seconds through the 3D model itself, before any AI: the same house as built from the plan sheets.']},
+h:{p:['assets/photoreal_film.mp4','assets/photo_entrance.jpg','35 seconds: drone approach, the entrance, lobby, a guest room, the corridor, then the rooftop restaurant at dusk.'],m:['assets/walkthrough.mp4','assets/model_entrance.jpg','58 seconds through the 3D model: aerial approach, entrance, reception, the lift to a guest floor, Room 202, then the rooftop restaurant.']}};
+const VID={ar:[document.getElementById('arfilm'),document.getElementById('arcap')],h:[document.getElementById('hfilm'),document.getElementById('hcap')]};
+function film(g,k){const [v,c]=VID[g],[src,po,t]=FILMS[g][k];v.pause();v.poster=po;v.src=src;c.textContent=t;document.querySelectorAll(`[data-film="${g}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
+document.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>film(b.dataset.film,b.dataset.k));
+film('ar','p');film('h','p');
+
+document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=function(){const f=document.createElement('iframe');f.className='walk';f.src=this.dataset.walk;f.title=this.dataset.title;f.allow='fullscreen';this.replaceWith(f);});
+}
+</script>
+</body>
+</html>
